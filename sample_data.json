@@ -1,0 +1,116 @@
+{
+    "PROD": {
+        "server": {
+            "hostname": "ebsprod-app01",
+            "environment": "PROD",
+            "ip_address": "10.10.1.10",
+            "operating_system": "Oracle Linux Server 8.9",
+            "server_role": "Application",
+            "cpu_cores": 16,
+            "memory_gb": 64
+        },
+        "filesystems": [
+            {
+                "mount_point": "/u01",
+                "total_size_gb": 500,
+                "used_size_gb": 350,
+                "free_size_gb": 150,
+                "filesystem_type": "xfs"
+            },
+            {
+                "mount_point": "/u02",
+                "total_size_gb": 1000,
+                "used_size_gb": 700,
+                "free_size_gb": 300,
+                "filesystem_type": "xfs"
+            },
+            {
+                "mount_point": "/u03",
+                "total_size_gb": 500,
+                "used_size_gb": 450,
+                "free_size_gb": 50,
+                "filesystem_type": "xfs"
+            }
+        ],
+        "oracle": {
+            "oracle_home": "/u01/app/oracle/product/19.0.0/dbhome_1",
+            "oracle_version": "19.22.0.0.0",
+            "database_name": "PRODDB",
+            "sid": "PROD",
+            "listener_port": 1521
+        },
+        "ebs": {
+            "ebs_version": "12.2.15",
+            "application_top": "/u01/oracle/PROD/fs1/EBSapps/appl",
+            "common_top": "/u01/oracle/PROD/fs1/EBSapps/comn",
+            "run_file_system": "/u01/oracle/PROD/fs1",
+            "patch_file_system": "/u01/oracle/PROD/fs2",
+            "edition": "RUN"
+        },
+        "database": {
+            "database_name": "PRODDB",
+            "sid": "PROD",
+            "oracle_version": "19.22.0.0.0",
+            "listener_port": 1521,
+            "character_set": "AL32UTF8",
+            "database_role": "PRIMARY"
+        }
+    },
+    "TEST": {
+        "server": {
+            "hostname": "ebstest-app01",
+            "environment": "TEST",
+            "ip_address": "10.10.2.10",
+            "operating_system": "Oracle Linux Server 8.8",
+            "server_role": "Application",
+            "cpu_cores": 8,
+            "memory_gb": 32
+        },
+        "filesystems": [
+            {
+                "mount_point": "/u01",
+                "total_size_gb": 500,
+                "used_size_gb": 300,
+                "free_size_gb": 200,
+                "filesystem_type": "xfs"
+            },
+            {
+                "mount_point": "/u02",
+                "total_size_gb": 800,
+                "used_size_gb": 600,
+                "free_size_gb": 200,
+                "filesystem_type": "xfs"
+            },
+            {
+                "mount_point": "/u03",
+                "total_size_gb": 500,
+                "used_size_gb": 480,
+                "free_size_gb": 20,
+                "filesystem_type": "xfs"
+            }
+        ],
+        "oracle": {
+            "oracle_home": "/u01/app/oracle/product/19.0.0/dbhome_1",
+            "oracle_version": "19.21.0.0.0",
+            "database_name": "TESTDB",
+            "sid": "TEST",
+            "listener_port": 1521
+        },
+        "ebs": {
+            "ebs_version": "12.2.15",
+            "application_top": "/u01/oracle/TEST/fs1/EBSapps/appl",
+            "common_top": "/u01/oracle/TEST/fs1/EBSapps/comn",
+            "run_file_system": "/u01/oracle/TEST/fs1",
+            "patch_file_system": "/u01/oracle/TEST/fs2",
+            "edition": "RUN"
+        },
+        "database": {
+            "database_name": "TESTDB",
+            "sid": "TEST",
+            "oracle_version": "19.21.0.0.0",
+            "listener_port": 1521,
+            "character_set": "AL32UTF8",
+            "database_role": "PRIMARY"
+        }
+    }
+}
