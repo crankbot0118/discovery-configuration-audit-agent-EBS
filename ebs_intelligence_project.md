@@ -76,94 +76,136 @@ EBS Intelligence agent (create_agent)
 
 ## 4. Mock infrastructure data
 
-Create mock data for two environments, `PROD` and `TEST`, in a Python
-dictionary. Include realistic values for:
+Use the accompanying `sample_data.json` file as the source of mock data
+for the two environments, `PROD` and `TEST`. Each environment contains
+these top-level sections:
 
--   Hostname, IP address, operating system, server role
--   CPU cores and memory
--   Filesystem mount points, total size, used size, free size,
-    filesystem type
--   Oracle home, Oracle version, database name, SID, listener port
--   EBS version, application top, common top, run filesystem, patch
-    filesystem, edition
+-   `environment`: the environment identifier, such as `PROD` or `TEST`
+-   `server`: hostname, IP address, operating system, server role, CPU
+    cores, and memory
+-   `filesystems`: a list of filesystem entries, each with mount point,
+    total size, used size, free size, and filesystem type
+-   `oracle`: Oracle home, Oracle version, database name, SID, and
+    listener port
+-   `ebs`: EBS version, application top, common top, run filesystem,
+    patch filesystem, and edition
+-   `database`: database name, SID, database version, listener port,
+    character set, and database role
 
-Intentionally include some differences between PROD and TEST and at
-least one missing value. These will let you test validation and
-comparison. Start with mock data only; do not connect to real servers.
+The PROD and TEST data intentionally contain differences for later
+comparison. The supplied data does not need an `environment_inventory`
+key: `EnvironmentInventory` is a Pydantic model you will create to
+represent and combine the existing sections for one environment.
 
-Example starting point:
-
-``` python
-servers = {
-    "PROD": {
-        # Add mock production information.
-    },
-    "TEST": {
-        # Add mock test information.
-    }
-}
-```
+Start with this JSON file as supplied. When you reach validation
+exercises, you can deliberately make a copy with a missing value to
+practise detecting incomplete discovery data. Do not connect to real
+servers.
 
 ## 5. Data models to define
 
-Use Pydantic models and `Field` descriptions for the main inventory
-structures.
+Use Pydantic models and useful `Field` descriptions to represent the
+sections in `sample_data.json`. Keep the JSON key names consistent with
+the model field names so the data is straightforward to map.
 
 ### `ServerInventory`
 
-  Field                Meaning
-  -------------------- --------------------------
-  `hostname`           Server hostname
-  `environment`        PROD or TEST
-  `operating_system`   Operating system details
-  `ip_address`         Server IP address
-  `server_role`        Server role
-  `cpu_cores`          Number of CPU cores
-  `memory_gb`          Memory in GB
+| Field | Meaning |
+|---|---|
+| `hostname` | Server hostname |
+| `operating_system` | Operating system details |
+| `ip_address` | Server IP address |
+| `server_role` | Server role |
+| `cpu_cores` | Number of CPU cores |
+| `memory_gb` | Memory in GB |
+
+The environment identifier is not part of this model. It belongs to the
+overall environment inventory.
 
 ### `FilesystemInventory`
 
-  Field               Meaning
-  ------------------- --------------------
-  `mount_point`       Mount point
-  `total_size_gb`     Total capacity
-  `used_size_gb`      Used capacity
-  `free_size_gb`      Available capacity
-  `filesystem_type`   Filesystem type
+| Field | Meaning |
+|---|---|
+| `mount_point` | Mount point |
+| `total_size_gb` | Total capacity |
+| `used_size_gb` | Used capacity |
+| `free_size_gb` | Available capacity |
+| `filesystem_type` | Filesystem type |
+
+One environment has multiple filesystem entries, so the overall
+environment inventory should contain a list of `FilesystemInventory`
+items.
 
 ### `OracleInventory`
 
-  Field              Meaning
-  ------------------ ------------------
-  `oracle_home`      Oracle home path
-  `oracle_version`   Oracle version
-  `database_name`    Database name
-  `sid`              Database SID
-  `listener_port`    Listener port
+| Field | Meaning |
+|---|---|
+| `oracle_home` | Oracle home path |
+| `oracle_version` | Oracle version identifier |
+| `database_name` | Database name |
+| `sid` | Oracle System Identifier |
+| `listener_port` | Listener port |
 
 ### `EBSInventory`
 
-  Field                 Meaning
-  --------------------- -----------------------------
-  `ebs_version`         Oracle EBS version
-  `application_top`     Application top path
-  `common_top`          Common top path
-  `run_file_system`     Run filesystem details
-  `patch_file_system`   Patch filesystem details
-  `edition`             Current edition information
+| Field | Meaning |
+|---|---|
+| `ebs_version` | Oracle EBS version |
+| `application_top` | Application top path |
+| `common_top` | Common top path |
+| `run_file_system` | Run filesystem path |
+| `patch_file_system` | Patch filesystem path |
+| `edition` | Current edition information |
+
+### `DatabaseInventory`
+
+| Field | Meaning |
+|---|---|
+| `database_name` | Database name |
+| `sid` | Oracle System Identifier |
+| `database_version` | Database version identifier |
+| `listener_port` | Listener port |
+| `character_set` | Database character set |
+| `database_role` | Database role, such as PRIMARY |
+
+### `EnvironmentInventory`
+
+Create this model yourself by combining the five sections above. It
+represents one complete environment, either PROD or TEST.
+
+| Field | What it should represent |
+|---|---|
+| `environment` | Environment identifier, such as PROD or TEST |
+| `server` | One `ServerInventory` |
+| `filesystems` | A list of `FilesystemInventory` entries |
+| `oracle` | One `OracleInventory` |
+| `ebs` | One `EBSInventory` |
+| `database` | One `DatabaseInventory` |
+
+This is a model you create to describe the combined structure. It does
+not need to be a new key in `sample_data.json`; its fields correspond to
+the existing JSON sections.
 
 ### Modelling exercises
 
--   Create the models using `BaseModel`.
--   Add useful `Field` descriptions.
--   Create at least one nested model.
--   Create a suitable `TypedDict`.
--   Create a suitable `dataclass`.
+-   Create the five section models: `ServerInventory`,
+    `FilesystemInventory`, `OracleInventory`, `EBSInventory`, and
+    `DatabaseInventory`, using `BaseModel`.
+-   Add useful `Field` descriptions to their fields.
+-   Create `EnvironmentInventory` as a nested model that combines those
+    five section models and the environment identifier.
+-   Create a suitable `TypedDict` to practise describing a dictionary's
+    expected keys and value types.
+-   Create a suitable `dataclass` to practise representing a simple
+    infrastructure or audit data object.
 -   Practise `Annotated` as shown in your notebook.
--   Try `with_structured_output()` with one of your models.
+-   Try `with_structured_output()` with one of your Pydantic models.
 -   Try `include_raw` and inspect the raw response and parsed result.
 
-Keep the models understandable; do not create unnecessary schemas.
+The `TypedDict`, `dataclass`, and `Annotated` exercises are for learning
+the concepts; they do not need to replace the Pydantic inventory models
+in the final application. Keep the models understandable and avoid
+unnecessary schemas.
 
 ## 6. Discovery tools
 
@@ -216,12 +258,12 @@ tool-calling exercise and jump straight to `create_agent`.
 
 ### Phase 2 --- Structured output and data modelling
 
-1.  Create the four infrastructure models.
-2.  Add `Field` descriptions.
-3.  Create a nested model where appropriate.
+1.  Create the five section models: `ServerInventory`, `FilesystemInventory`, `OracleInventory`, `EBSInventory`, and `DatabaseInventory`.
+2.  Add useful `Field` descriptions.
+3.  Create `EnvironmentInventory` to combine the five section models and the environment identifier.
 4.  Practise `TypedDict`, `dataclass`, and `Annotated`.
 5.  Use `with_structured_output()` with one model.
-6.  Try `include_raw` and inspect the result.
+6.  Try `include_raw` and inspect the raw response and parsed result.
 
 **Milestone:** You can represent infrastructure inventory as structured
 data and explain the typing approaches covered in your notebook.
@@ -440,9 +482,13 @@ ebs-intelligence/
 
 ### Structured output
 
--   [ ] Create the four infrastructure models.
--   [ ] Use `BaseModel` and `Field`.
--   [ ] Create a nested model.
+-   [ ] Create `ServerInventory`.
+-   [ ] Create `FilesystemInventory`.
+-   [ ] Create `OracleInventory`.
+-   [ ] Create `EBSInventory`.
+-   [ ] Create `DatabaseInventory`.
+-   [ ] Use `BaseModel` and useful `Field` descriptions.
+-   [ ] Create `EnvironmentInventory` as a nested model combining the five section models.
 -   [ ] Practise `TypedDict`.
 -   [ ] Practise `dataclass`.
 -   [ ] Practise `Annotated`.

@@ -1,10 +1,10 @@
 {
     "PROD": {
+        "environment": "PROD",
         "server": {
             "hostname": "ebsprod-app01",
-            "environment": "PROD",
-            "ip_address": "10.10.1.10",
             "operating_system": "Oracle Linux Server 8.9",
+            "ip_address": "10.10.1.10",
             "server_role": "Application",
             "cpu_cores": 16,
             "memory_gb": 64
@@ -15,21 +15,21 @@
                 "total_size_gb": 500,
                 "used_size_gb": 350,
                 "free_size_gb": 150,
-                "filesystem_type": "xfs"
+                "filesystem_type": "XFS"
             },
             {
                 "mount_point": "/u02",
                 "total_size_gb": 1000,
                 "used_size_gb": 700,
                 "free_size_gb": 300,
-                "filesystem_type": "xfs"
+                "filesystem_type": "XFS"
             },
             {
                 "mount_point": "/u03",
                 "total_size_gb": 500,
                 "used_size_gb": 450,
                 "free_size_gb": 50,
-                "filesystem_type": "xfs"
+                "filesystem_type": "XFS"
             }
         ],
         "oracle": {
@@ -50,18 +50,18 @@
         "database": {
             "database_name": "PRODDB",
             "sid": "PROD",
-            "oracle_version": "19.22.0.0.0",
+            "database_version": "19.22.0.0.0",
             "listener_port": 1521,
             "character_set": "AL32UTF8",
             "database_role": "PRIMARY"
         }
     },
     "TEST": {
+        "environment": "TEST",
         "server": {
             "hostname": "ebstest-app01",
-            "environment": "TEST",
-            "ip_address": "10.10.2.10",
             "operating_system": "Oracle Linux Server 8.8",
+            "ip_address": "10.10.2.10",
             "server_role": "Application",
             "cpu_cores": 8,
             "memory_gb": 32
@@ -72,21 +72,21 @@
                 "total_size_gb": 500,
                 "used_size_gb": 300,
                 "free_size_gb": 200,
-                "filesystem_type": "xfs"
+                "filesystem_type": "XFS"
             },
             {
                 "mount_point": "/u02",
                 "total_size_gb": 800,
                 "used_size_gb": 600,
                 "free_size_gb": 200,
-                "filesystem_type": "xfs"
+                "filesystem_type": "XFS"
             },
             {
                 "mount_point": "/u03",
                 "total_size_gb": 500,
                 "used_size_gb": 480,
                 "free_size_gb": 20,
-                "filesystem_type": "xfs"
+                "filesystem_type": "XFS"
             }
         ],
         "oracle": {
@@ -107,7 +107,7 @@
         "database": {
             "database_name": "TESTDB",
             "sid": "TEST",
-            "oracle_version": "19.21.0.0.0",
+            "database_version": "19.21.0.0.0",
             "listener_port": 1521,
             "character_set": "AL32UTF8",
             "database_role": "PRIMARY"
